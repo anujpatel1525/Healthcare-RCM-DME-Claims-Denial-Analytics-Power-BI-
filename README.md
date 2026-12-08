@@ -32,8 +32,11 @@ Tools & Skills Used
 Power BI • DAX • Data Modeling • Healthcare / DME Analytics • Executive Dashboard Design
 
 
-
+...........................
 Data Sourcing & Domain Design
+..........................
+
+
 Because live US healthcare billing records contain Protected Health Information (PHI) governed by HIPAA regulations, real patient or claim data cannot be used in a public portfolio. Instead, I leveraged hands-on industry experience in US Durable Medical Equipment (DME) operations and Referral Management to architect a realistic, HIPAA-safe synthetic dataset for a fictional provider (Apex Care DME).
 
 Operational Schema: Modeled the dataset around real-world US DME billing systems and workflows, capturing essential revenue cycle attributes including claim dates, states, order types, equipment classifications, referral sources, claim statuses (Billed, Paid, Denied), standard denial codes, and dollar-value revenue vs. loss.
