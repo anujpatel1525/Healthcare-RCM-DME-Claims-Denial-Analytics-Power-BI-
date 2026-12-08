@@ -43,36 +43,7 @@ Operational Schema: Modeled the dataset around real-world US DME billing systems
 
 Realistic Business Dynamics: Built natural healthcare revenue cycle patterns into the data—such as varying reimbursement rates across states, concentrated denial reasons, and recurring referral partners—so the dashboard surfaces genuine operational insights rather than flat, random numbers.
 
-................End-to-End Power BI Workflow..................
-
-1. Data Ingestion & Cleaning (Power Query)
-Imported the raw claims dataset into Power BI Desktop and validated column schemas, ensuring numeric currency fields (Net Revenue, Net Loss) and claim dates were typed accurately.
-
-Checked for null values, formatting inconsistencies, and text mismatches across categorical fields like State, Classification, Order Type, and Denial Codes to prevent blank or fragmented groupings in visuals.
-
-2. Data Modeling & Date Table Engineering
-Replaced Default Date Behavior: Avoided relying on CALENDARAUTO(), which pulled unwanted out-of-range years into the model, and instead configured a controlled Date hierarchy aligned strictly to the active claims period.
-
-Fixed Chronological Sorting: Resolved Power BI’s default alphabetical month-sorting issue (where months like October sort ahead of January) by mapping month names to a numeric Month Index (Sort by Column), ensuring all time-series axes flow cleanly from January through December without merging separate years on the same axis.
-
-3. DAX & KPI Development
-Created core Revenue Cycle Management (RCM) measures to drive executive-level tracking and dynamic cross-filtering:
-
-Volume Metrics: Billed Claims (551), Paid Claims (408), and Total Denials (89).
-
-Financial Impact: Net Revenue ($109.60K) and Net Loss ($35.35K) to quantify direct financial leakage from unpaid and denied claims.
-
-4. Visual Architecture & Executive Layout
-16:9 Widescreen Executive Grid: Structured the report specifically for laptop and widescreen monitors using a top-down visual hierarchy:
-
-Top Bar (Navigation & Context): Brand logo, report title, and compact dropdown slicers (Date, State, Classification, Order Type) for frictionless multi-dimensional filtering.
-
-KPI Strip: High-visibility cards summarizing headline billing volume, revenue, and loss at a glance.
-
-Middle Layer (Trend & Variance Analysis): A monthly waterfall chart paired with a multi-line trend chart comparing Billed Claims, Paid Claims, and Denials over time to expose seasonal dips and processing bottlenecks.
-
-Bottom Layer (Root-Cause Breakdown): Three focused operational bar charts—Top 5 Referral Sources, Top 5 Denial Codes, and Top 5 Paying States—allowing leadership to pinpoint exactly which denial codes to appeal and which markets drive collections.
-
+End-to-End Power BI Workflow1. Data Ingestion & Cleaning (Power Query)Imported the raw DME claims dataset into Power BI Desktop as the base staging query.Standardized data types across all fields—ensuring currency columns (Net Revenue, Net Loss) and claim dates parsed cleanly without locale or formatting errors.Audited categorical fields (State, Classification, Order Type, Referral Source, Denial Code) to handle nulls, trim trailing spaces, and eliminate inconsistent naming before modeling.2. Query Referencing & Star Schema DesignRather than leaving the dataset as a single flat table, I normalized the model into a Star Schema to improve report performance, simplify DAX, and keep slicers clean:Query Referencing: Used Power Query's Reference feature (instead of Duplicate) to branch off lookup tables from the cleaned base query. This keeps a single source of truth so any upstream cleaning automatically propagates downstream without reloading the raw file multiple times.Dimension Tables: Built dedicated lookup tables for key reporting attributes—such as Date, Referral Sources, Denial Codes, Geography (State), and Order Classification—by isolating the required columns and removing duplicates to enforce unique primary keys.Fact Table: Stripped redundant descriptive columns from the main transactional table, keeping only quantitative metrics (Billed Claims, Paid Claims, Denials, Net Revenue, Net Loss) and the foreign keys needed to link back to each dimension.Date Table Engineering: Bypassed CALENDARAUTO() (which pulled irrelevant future/past years into the model) and built a controlled Date table aligned strictly to the claims period. Mapped month names to a numeric Month Index using Sort by Column to fix alphabetical sorting and keep multi-year timelines accurate.3. Relationships & Referential IntegrityLinked every Dimension table to the central Fact table in the Model View using One-to-Many (1:*) cardinality.Configured single-direction cross-filtering (Dimension $\rightarrow$ Fact) to prevent ambiguous filter paths and keep cross-highlighting predictable across all visuals.Validated key alignment across tables to maintain referential integrity, ensuring no mismatched keys caused (Blank) entries in slicers or top-5 bar charts.4. DAX & KPI DevelopmentBuilt explicit DAX measures over the Fact table to power dynamic filtering across every visual:Volume Metrics: Billed Claims (551), Paid Claims (408), and Total Denials (89).Financial Metrics: Net Revenue ($109.60K) and Net Loss ($35.35K) to isolate revenue leakage directly tied to unpaid and denied claims.5. Visual Architecture & Semantic Styling16:9 Executive Layout: Designed for widescreen viewing with a clear top-down hierarchy—brand header and compact dropdown slicers (Date, State, Classification, Order Type) along the top, KPI cards directly beneath, monthly waterfall and trend comparisons in the middle, and operational breakdowns (Top 5 Referral Sources, Top 5 Denial Codes, Top 5 Paying States) along the bottom.Intentional Color Coding: Applied consistent visual semantics—pairing green and neutral tones with Paid Claims and Net Revenue, while reserving red exclusively for Net Loss so financial leakage stands out immediately.Tools & Skills Highlighted: Power BI • Power Query (Referencing & ETL) • Star Schema Data Modeling • DAX • Healthcare DME / RCM Analytics
 5. Iterative Refinement & Semantic Styling
 Slicer Optimization: Rebuilt clunky list slicers into clean, uniform dropdown menus to maximize canvas space for data visuals.
 
