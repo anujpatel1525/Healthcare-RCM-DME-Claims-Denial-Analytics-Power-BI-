@@ -1,0 +1,2 @@
+# Healthcare-RCM-DME-Claims-Denial-Analytics-Power-BI-
+An interactive Power BI executive dashboard designed for a Durable Medical Equipment (DME) provider to monitor claims lifecycle performance, track revenue leakage, and pinpoint the root causes of claim denials. Features dynamic filtering by date, state, classification, and order type to turn raw billing data into actionable revenue cycle insights.
