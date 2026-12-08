@@ -58,6 +58,7 @@
 * **ETL & Modeling:** Power Query (Referencing, Cleaning), Star Schema Architecture, `1:*` Relationships
 * **Analytics & Calculations:** DAX Measures, Time-Series Sorting, Root-Cause Analysis
 * **Domain Knowledge:** US Healthcare Revenue Cycle Management (RCM), DME Billing & Denials
+<img width="1446" height="807" alt="Screenshot 2026-12-08 171117" src="https://github.com/user-attachments/assets/93bf61db-e90a-4ed9-a19b-1078c297448e" />
 
 ---
 5. Iterative Refinement & Semantic Styling
