@@ -43,7 +43,8 @@ Operational Schema: Modeled the dataset around real-world US DME billing systems
 
 Realistic Business Dynamics: Built natural healthcare revenue cycle patterns into the data—such as varying reimbursement rates across states, concentrated denial reasons, and recurring referral partners—so the dashboard surfaces genuine operational insights rather than flat, random numbers.
 
-End-to-End Power BI Workflow
+................End-to-End Power BI Workflow..................
+
 1. Data Ingestion & Cleaning (Power Query)
 Imported the raw claims dataset into Power BI Desktop and validated column schemas, ensuring numeric currency fields (Net Revenue, Net Loss) and claim dates were typed accurately.
 
